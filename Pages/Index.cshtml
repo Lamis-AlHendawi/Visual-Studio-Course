@@ -1,0 +1,101 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Lamis Al Hendawi – Music Page</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe6f2, #d9e6ff);
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-top: 40px;
+            color: #4a148c;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .video-container {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        iframe {
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 20px;
+            background: #4a148c;
+            color: white;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="lamisTitle">Welcome, Lamis Al Hendawi!</h1>
+
+    <p>Enjoy one of my favorite songs, embedded just for this project.</p>
+
+    <div class="video-container">
+        <!-- Replace the YouTube link with your favorite song -->
+        <iframe width="700" height="400"
+                src="https://www.youtube.com/embed/ktvTqknDobU"
+                title="Music Video"
+                allowfullscreen>
+        </iframe>
+    </div>
+
+    <footer>
+        © 2026 – Created by Lamis Al Hendawi for ASP.NET Core Web App Project
+    </footer>
+
+    <script>
+        // JavaScript animation loop for the H1
+        const title = document.getElementById("lamisTitle");
+        let scale = 1;
+        let growing = true;
+
+        function animateTitle() {
+            if (growing) {
+                scale += 0.01;
+                if (scale >= 1.25) growing = false;
+            } else {
+                scale -= 0.01;
+                if (scale <= 1) growing = true;
+            }
+
+            title.style.transform = `scale(${scale})`;
+            title.style.transition = "transform 0.05s linear";
+
+            requestAnimationFrame(animateTitle);
+        }
+
+        animateTitle();
+    </script>
+
+</body>
+</html>
